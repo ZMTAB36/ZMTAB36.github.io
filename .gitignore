@@ -1,9 +1,0 @@
-# 构建产物
-public/
-resources/
-.hugo_build.lock
-
-# 系统垃圾
-.DS_Store
-Thumbs.db
-desktop.ini
