@@ -1,0 +1,87 @@
+baseURL: "https://zmtab36.github.io/"
+title: "资识笔记"
+theme: "PaperMod"
+
+locale: "zh-CN"
+defaultContentLanguage: "zh-cn"
+hasCJKLanguage: true
+enableRobotsTXT: true
+enableEmoji: true
+summaryLength: 120
+
+pagination:
+  pagerSize: 8
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+    lineNos: false
+
+params:
+  env: production
+  description: "记录 ESP32 硬件开发、安卓应用打包，以及 AI 工具在办公里的实际用法。"
+  keywords: ["ESP32", "安卓开发", "APK 打包", "AI 工具", "效率"]
+  author: "ZMTAB36"
+  defaultTheme: auto
+  disableThemeToggle: false
+  ShowReadingTime: true
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowWordCount: true
+  ShowRssButtonInSectionTermList: true
+  ShowToc: true
+  TocOpen: false
+  comments: false
+
+  homeInfoParams:
+    Title: "资识笔记"
+    Content: >
+      这里记录三件事：ESP32 硬件开发踩过的坑、安卓应用从代码到 APK 的完整链路，
+      以及把 AI 工具真正用进日常办公的方式。都是动手做过之后写下来的。
+
+  socialIcons:
+    - name: github
+      url: "https://github.com/ZMTAB36"
+
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.4
+    minMatchCharLength: 1
+    keys: ["title", "permalink", "summary", "content"]
+
+menu:
+  main:
+    - identifier: posts
+      name: 文章
+      url: /posts/
+      weight: 10
+    - identifier: archives
+      name: 归档
+      url: /archives/
+      weight: 20
+    - identifier: tags
+      name: 标签
+      url: /tags/
+      weight: 30
+    - identifier: search
+      name: 搜索
+      url: /search/
+      weight: 40
+    - identifier: about
+      name: 关于
+      url: /about/
+      weight: 50
