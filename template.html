@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI自动化办公ESP32开发安卓APK开发</title>
+<meta name="description" content="AI自动化办公ESP32开发安卓APK开发">
+<meta name="robots" content="index,follow">
+{{CANONICAL}}
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --text: #16181d;
+    --sub: #6b7280;
+    --line: #e6e8ec;
+    --accent: #1f6feb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 26px; margin: 0 0 8px; letter-spacing: -.3px; }
+  .sub { color: var(--sub); font-size: 14px; margin: 0 0 28px; }
+  .search {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    outline: none;
+    margin-bottom: 10px;
+  }
+  .search:focus { border-color: var(--accent); }
+  #stat { font-size: 13px; color: var(--sub); margin: 0 0 14px; }
+  ul.files { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); }
+  .item { display: flex; align-items: center; gap: 16px; justify-content: space-between; padding: 14px 18px; border-top: 1px solid var(--line); }
+  .item:first-child { border-top: 0; }
+  .item:hover { background: #fafbfc; }
+  .name { color: var(--text); text-decoration: none; font-weight: 500; word-break: break-all; }
+  .name:hover { color: var(--accent); text-decoration: underline; }
+  .meta { color: var(--sub); font-size: 12.5px; white-space: nowrap; flex-shrink: 0; }
+  .empty { padding: 22px 18px; color: var(--sub); font-size: 14px; }
+  [hidden] { display: none !important; }
+  footer { margin-top: 32px; font-size: 13px; color: var(--sub); }
+  footer a { color: var(--sub); }
+  @media (max-width: 520px) {
+    .item { flex-direction: column; align-items: flex-start; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>文件下载站</h1>
+  <p class="sub">共 {{COUNT}} 个文件 · 最后更新 {{UPDATED}}</p>
+
+  <input id="q" class="search" type="search" placeholder="输入文件名关键词筛选…" autocomplete="off" aria-label="搜索文件">
+  <p id="stat">共 {{COUNT}} 个文件</p>
+
+  <ul class="files" id="file-list">
+        <!--FILES:START-->
+        <!--FILES:END-->
+  </ul>
+
+  <footer>
+    本站为静态站点，文件列表由仓库内容自动生成。{{SITEMAP_LINK}}
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var list = document.getElementById('file-list');
+  var input = document.getElementById('q');
+  var stat = document.getElementById('stat');
+  var items = Array.prototype.slice.call(list.querySelectorAll('.item'));
+
+  if (!items.length) { input.style.display = 'none'; return; }
+
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function (el) {
+      var hit = !q || el.textContent.toLowerCase().indexOf(q) > -1;
+      el.hidden = !hit;
+      if (hit) shown++;
+    });
+    stat.textContent = q ? shown + ' / ' + items.length + ' 个文件' : '共 ' + items.length + ' 个文件';
+  });
+})();
+</script>
+</body>
+</html>
