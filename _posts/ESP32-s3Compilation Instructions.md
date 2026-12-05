@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "ESP32 固件编译与烧录说明"
+title: "ESP32固件编译与烧录说明"
 date: 2026-12-06 04:52:11 +0800
 tags: [esp32-s3]
 ---
