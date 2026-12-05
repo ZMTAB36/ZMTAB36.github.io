@@ -1,0 +1,33 @@
+# ===== 站点基本信息 =====
+title: 我的博客
+description: 一个用 Markdown 写文章的 GitHub Pages 静态博客
+author: 你的名字
+lang: zh-CN
+
+# ===== 部署地址设置 =====
+# 情况 A：仓库名是 用户名.github.io  -> baseurl 留空 ""
+# 情况 B：仓库名是 my-blog 等其它名字 -> baseurl 填 "/仓库名"
+#   例如 https://github.com/zhangsan/my-blog
+#   则 baseurl: "/my-blog"，访问地址 https://zhangsan.github.io/my-blog/
+baseurl: ""
+url: ""
+
+# ===== 写作设置 =====
+markdown: kramdown
+kramdown:
+  input: GFM              # 支持 GitHub 风格 Markdown（表格、任务列表等）
+  syntax_highlighter: rouge
+highlighter: rouge
+
+# 摘要截断标记：文章中写 <!--more-->，列表页只显示它前面的内容
+excerpt_separator: "<!--more-->"
+
+# 文章链接形式：/posts/文件名/
+permalink: /posts/:title/
+
+# ===== 不参与构建的文件 =====
+exclude:
+  - README.md
+  - new_post.py
+  - Gemfile
+  - Gemfile.example

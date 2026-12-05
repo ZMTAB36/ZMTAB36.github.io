@@ -1,0 +1,34 @@
+{% assign all_tags = "" | split: "" %}
+{% for post in site.posts %}
+  {% for tag in post.tags %}
+    {% unless all_tags contains tag %}{% assign all_tags = all_tags | push: tag %}{% endunless %}
+  {% endfor %}
+{% endfor %}
+
+<div class="toolbar">
+  <input id="search" type="search" placeholder="搜索标题或摘要…" autocomplete="off">
+  <div class="tags" id="tag-filters">
+    <button class="tag active" type="button" data-tag="all">全部</button>
+    {% for tag in all_tags %}<button class="tag" type="button" data-tag="{{ tag }}">{{ tag }}</button>{% endfor %}
+  </div>
+</div>
+
+<div class="post-list" id="post-list">
+{% for post in site.posts %}
+  <article class="post-card"
+           data-tags="{{ post.tags | join: ',' }}"
+           data-text="{{ post.title | append: ' ' | append: post.excerpt | strip_html | strip_newlines | escape }}">
+    <div class="post-meta">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+      {% for tag in post.tags %}<span class="tag-label">{{ tag }}</span>{% endfor %}
+    </div>
+    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+    <p>{{ post.excerpt | strip_html | truncate: 140 }}</p>
+    <a class="read-more" href="{{ post.url | relative_url }}">阅读全文 →</a>
+  </article>
+{% else %}
+  <p class="empty">还没有文章。把 .md 文件放进 <code>_posts/</code> 目录就会出现在这里。</p>
+{% endfor %}
+</div>
+
+<p id="empty" class="empty" hidden>没有找到匹配的文章。</p>

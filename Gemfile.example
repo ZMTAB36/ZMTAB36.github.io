@@ -1,0 +1,8 @@
+# 本地预览用（可选）。需要时复制为 Gemfile：
+#   cp Gemfile.example Gemfile
+#   bundle install
+#   bundle exec jekyll serve
+# GitHub Pages 会忽略这个文件。
+source "https://gems.ruby-china.com"
+
+gem "jekyll", "~> 4.3"
